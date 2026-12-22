@@ -1,101 +1,64 @@
-# Personal Portfolio — React + TypeScript + Tailwind
+# Bagus Wicaksana — Portfolio
 
-Personal website terinspirasi dari [unti.framer.website](https://unti.framer.website/), dibangun dengan React, TypeScript, Vite, dan Tailwind CSS.
+Static personal portfolio built with React 18, TypeScript, Vite, Tailwind CSS, and Motion. No backend, database, authentication, or runtime API calls.
 
-## 🚀 Quick Start
+## Development
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Run development server
-npm run dev
-
-# 3. Build untuk production
-npm run build
+npm run dev          # start Vite dev server
+npm run build        # sync GitHub activity, then build to dist/
+npm run preview      # preview the production build
+npm run sync:github  # refresh the GitHub contribution snapshot manually
 ```
 
-## ✨ Fitur
+## Content
 
-- **Page Transitions** — fade + slide saat berpindah halaman (`/` ↔ `/photography`)
-- **Scroll Animations** — setiap section muncul saat di-scroll (Intersection Observer, no library)
-- **Staggered Reveals** — elemen masuk berurutan dengan delay
-- **Photography Section** — preview 3 foto di homepage + tombol ke gallery
-- **Gallery Page** (`/photography`) — masonry grid, filter per kategori, lightbox dengan navigasi keyboard
-- **Photo Lightbox** — keyboard shortcuts: `←` `→` navigasi, `Esc` tutup
-- **Live Clock** — jam realtime di header
-- **Skeleton Loading** — placeholder saat foto belum load
+All content is local and typed:
 
-## ✏️ Kustomisasi
+- `src/data/index.ts` — personal info, projects, experience, education, skills, certifications, social links.
+- `src/data/photos.ts` — photography collection, categories, featured selection.
+- `src/data/github-activity.ts` — generated contribution snapshot, refreshed by `scripts/sync-github-activity.mjs` before each build.
+- `public/` — images, project previews, CV, certificate PDF.
 
-### Data personal
-Edit **`src/data/index.ts`** — nama, bio, project, pengalaman, skill, sosial.
+Image paths in data are relative (no leading slash) so the build works from any subpath, including GitHub Pages.
 
-### Foto gallery
-Edit **`src/data/photos.ts`**:
-```ts
-{
-  id: 'p1',
-  src: '/photos/foto-asli.jpg',     // resolusi tinggi untuk lightbox
-  thumb: '/photos/foto-thumb.jpg',  // resolusi kecil untuk grid
-  alt: 'Deskripsi foto',
-  category: 'street',               // street | architecture | portrait | nature | abstract
-  location: 'Jakarta',
-  year: '2024',
-  featured: true,                   // tampil di preview homepage
-}
-```
-Taruh file foto di `public/photos/`.
-
-### Tambah kategori foto
-Di `src/data/photos.ts`, tambah ke array `photoCategories` dan tambahkan type baru di union type `Photo['category']`.
-
-### Foto profil
-Taruh `avatar.jpg` di `public/`, lalu edit `src/components/Header.tsx`:
-```tsx
-<img src="/avatar.jpg" alt="Namamu" className="w-full h-full object-cover" />
-```
-
-## 📁 Struktur
+## Structure
 
 ```
 src/
-├── components/
-│   ├── ui/
-│   │   ├── Animate.tsx          ← scroll-triggered animation wrapper
-│   │   ├── Badge.tsx
-│   │   ├── SectionTitle.tsx
-│   │   └── Divider.tsx
-│   ├── photography/
-│   │   ├── PhotoCard.tsx        ← card dengan hover + skeleton
-│   │   ├── Lightbox.tsx         ← full-screen lightbox + keyboard nav
-│   │   └── PhotographyPreview.tsx ← section preview di homepage
-│   ├── Layout.tsx
-│   ├── Header.tsx               ← hero + live clock
-│   ├── Overview.tsx
-│   ├── Projects.tsx / ProjectCard.tsx
-│   ├── Experience.tsx / TimelineItem.tsx
-│   ├── Certifications.tsx
-│   ├── Skills.tsx
-│   └── Footer.tsx
-├── pages/
-│   ├── HomePage.tsx             ← route "/"
-│   └── GalleryPage.tsx          ← route "/photography"
-├── hooks/
-│   ├── useInView.ts             ← Intersection Observer hook
-│   └── usePageTransition.ts
-├── data/
-│   ├── index.ts                 ← data personal
-│   └── photos.ts                ← data foto
-└── types/index.ts
+  App.tsx                    hash-based routing + page transition
+  main.tsx                   entry, HashRouter, core-js polyfills
+  components/
+    layout/                  Navbar, Footer, Layout
+    sections/                Hero, Skills, Work, ProjectCard, Experience,
+                             PhotographyPreview, GitHubActivity
+    photography/             PhotoCard, Lightbox
+    ui/                      Reveal, Section, Badge, ThemeToggle, icons
+  data/                      local portfolio content
+  hooks/                     useTheme
+  lib/                       utils, motion easing, polyfills
+  pages/                     HomePage, GalleryPage, ProjectsPage
+  types/                     shared TypeScript interfaces
 ```
 
-## 📦 Dependencies
+## Stack
 
-- **React 18** + **TypeScript**
-- **Vite** — build tool
-- **Tailwind CSS** — styling
-- **React Router DOM v6** — routing + page transitions
-- **lucide-react** — icons
+- React 18 + TypeScript + Vite 5
+- Tailwind CSS 3.4
+- Motion (`motion/react`) for entrance, scroll reveal, stagger, hover/tap, and page transitions; respects `prefers-reduced-motion`
+- `@icons-pack/react-simple-icons` + `react-icons` for technology and social logos
+- `lucide-react` for interface icons
+- `core-js` modular polyfills
+- `react-router-dom` with `HashRouter` so deep links such as `#/photography` and `#/projects` work on any static host
 
-Tidak perlu shadcn/ui. Kalau mau tambah komponen (toast, dropdown, dll), bisa install shadcn nanti.
+## Deployment
+
+`npm run build` outputs a fully static site in `dist/`. Upload it to Vercel, Netlify, GitHub Pages, or any static host. No environment variables are required.
+
+The GitHub contribution snapshot is fetched at build time from the public contribution API. If the fetch fails, the last committed snapshot is reused and the build continues, so deployment never depends on the API being available.
+
+## Editing
+
+- Update content in `src/data/`; add photos to `public/photos/` and project previews to `public/projects/`.
+- Light and dark themes are driven by CSS variables in `src/index.css` and the persisted toggle in `src/hooks/useTheme.ts`.

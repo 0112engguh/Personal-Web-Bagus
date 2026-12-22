@@ -1,175 +1,187 @@
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
-import { usePhotos, type PhotoRow } from '@/hooks/useSupabase';
+import { photoCategories, photos } from '@/data/photos';
 import { PhotoCard } from '@/components/photography/PhotoCard';
 import { Lightbox } from '@/components/photography/Lightbox';
-import { Animate } from '@/components/ui/Animate';
-import { Skeleton } from '@/components/ui/Skeleton';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { Reveal } from '@/components/ui/Reveal';
+import { EASE } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
-const photoCategories = [
-  { id: 'all', label: 'All' },
-  { id: 'street', label: 'Street' },
-  { id: 'architecture', label: 'Architecture' },
-  { id: 'nature', label: 'Nature' },
-  { id: 'portrait', label: 'Portrait' },
-  { id: 'abstract', label: 'Abstract' },
-] as const;
+type Category = (typeof photoCategories)[number]['id'];
 
-function toPhoto(p: PhotoRow) {
-  return {
-    id: p.id,
-    src: p.src,
-    thumb: p.thumb ?? p.src,
-    alt: p.alt,
-    category: p.category,
-    location: p.location ?? undefined,
-    year: p.year,
-    featured: p.featured,
-  };
-}
+const gridVariants: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.04 } },
+};
+
+const photoVariants: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
+};
 
 export function GalleryPage() {
-  const { data: allPhotos, loading } = usePhotos();
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [activeCategory, setActiveCategory] = useState<Category>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const reduceMotion = useReducedMotion();
 
-  const photos = allPhotos ?? [];
+  const counts = useMemo(() => {
+    const result: Record<string, number> = { all: photos.length };
+    for (const photo of photos) {
+      result[photo.category] = (result[photo.category] ?? 0) + 1;
+    }
+    return result;
+  }, []);
 
-  const filtered = useMemo(() => {
-    if (activeCategory === 'all') return photos;
-    return photos.filter((p) => p.category === activeCategory);
-  }, [activeCategory, photos]);
+  const filtered = useMemo(
+    () =>
+      activeCategory === 'all'
+        ? photos
+        : photos.filter((photo) => photo.category === activeCategory),
+    [activeCategory]
+  );
+
+  const selectCategory = (category: Category) => {
+    setActiveCategory(category);
+    setLightboxIndex(null);
+  };
 
   return (
-    <div className="min-h-screen bg-bg text-accent">
-      <div
-        className="fixed inset-0 pointer-events-none opacity-[0.025]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
-          backgroundSize: '150px 150px',
-        }}
-      />
-
-      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 py-10">
-        <Animate variant="fade-left">
+    <div className="relative z-10 min-h-dvh text-accent">
+      <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
+        <div className="flex items-center gap-0.5 rounded-full border border-border/80 bg-surface/85 p-1.5 shadow-nav backdrop-blur-xl">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-muted hover:text-accent transition-colors mb-10 group"
+            className="group inline-flex h-9 items-center gap-2 rounded-full px-3 text-[12.5px] font-medium text-muted transition-colors hover:bg-surface2 hover:text-accent sm:px-3.5"
           >
-            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-            Back
+            <ArrowLeft
+              className="size-4 transition-transform group-hover:-translate-x-0.5"
+              aria-hidden="true"
+            />
+            Back home
           </Link>
-        </Animate>
+          <span className="mx-0.5 h-5 w-px bg-border" aria-hidden="true" />
+          <span className="hidden px-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-muted sm:inline">
+            Photography
+          </span>
+          <span className="mx-0.5 hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
+          <ThemeToggle />
+        </div>
+      </header>
 
-        <Animate variant="fade-up" delay={50}>
-          <div className="mb-10">
-            <h1 className="text-4xl sm:text-5xl font-display font-normal text-accent mb-2">
+      <main className="mx-auto w-full max-w-6xl px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
+        <div className="max-w-2xl">
+          <Reveal>
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted">
+              Portfolio — 2024–2025
+            </p>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <h1 className="mt-3 text-4xl font-medium tracking-[-0.03em] text-accent sm:text-5xl">
               Photography
             </h1>
-            <p className="text-subtle font-mono text-sm">
-              {photos.length} frames — street, architecture & everything between
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
+              A small collection of portraits and street photographs. Shot on
+              various cameras, edited in Adobe Lightroom.
             </p>
-          </div>
-        </Animate>
-
-        <Animate variant="fade-up" delay={100}>
-          <div className="flex flex-wrap gap-2 mb-8">
-            {photoCategories.map((cat) => {
-              const count =
-                cat.id === 'all'
-                  ? photos.length
-                  : photos.filter((p) => p.category === cat.id).length;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={cn(
-                    'px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-200',
-                    activeCategory === cat.id
-                      ? 'bg-accent text-bg'
-                      : 'border border-border text-muted hover:border-white/15 hover:text-accent bg-surface'
-                  )}
-                >
-                  {cat.label}
-                  <span
-                    className={cn(
-                      'ml-1.5 text-[10px] opacity-60',
-                      activeCategory === cat.id ? 'text-bg' : 'text-muted'
-                    )}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </Animate>
-
-        <div
-          className="columns-2 sm:columns-3 gap-3 space-y-3"
-          style={{ columnFill: 'balance' }}
-        >
-          {loading
-            ? Array.from({ length: 6 }).map((_, i) => (
-                <Skeleton
-                  key={i}
-                  className={cn(
-                    'break-inside-avoid mb-3 w-full rounded-lg',
-                    i % 3 === 0 ? 'h-48' : i % 3 === 1 ? 'h-56' : 'h-44'
-                  )}
-                />
-              ))
-            : filtered.map((photo, i) => (
-                <Animate
-                  key={photo.id}
-                  variant="fade-up"
-                  delay={Math.min(i * 40, 300)}
-                  className="break-inside-avoid mb-3"
-                >
-                  <PhotoCard
-                    photo={toPhoto(photo)}
-                    onClick={() => setLightboxIndex(i)}
-                    className={cn(
-                      'w-full',
-                      i % 5 === 0
-                        ? 'aspect-[3/4]'
-                        : i % 5 === 2
-                          ? 'aspect-[4/5]'
-                          : 'aspect-square'
-                    )}
-                  />
-                </Animate>
-              ))}
+          </Reveal>
         </div>
 
-        {!loading && filtered.length === 0 && (
-          <div className="text-center py-20 text-muted font-mono text-sm">
-            No photos in this category yet.
+        <Reveal delay={0.12}>
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-dashed border-border pt-5">
+            <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-border bg-surface p-1 shadow-card sm:rounded-full">
+              {photoCategories.map((category) => {
+                const active = activeCategory === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    aria-pressed={active}
+                    aria-label={`${category.label} (${counts[category.id] ?? 0})`}
+                    onClick={() => selectCategory(category.id)}
+                    className={cn(
+                      'inline-flex h-9 items-center gap-2 rounded-full px-2.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors sm:px-3.5 sm:tracking-[0.1em]',
+                      active
+                        ? 'bg-accent text-bg'
+                        : 'text-muted hover:text-accent'
+                    )}
+                  >
+                    {category.label}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'text-[10px] tabular-nums',
+                        active ? 'text-bg/70' : 'text-muted'
+                      )}
+                    >
+                      {counts[category.id] ?? 0}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <span className="ml-auto hidden font-mono text-[10.5px] text-muted sm:inline">
+              {filtered.length} frames
+            </span>
           </div>
+        </Reveal>
+
+        <motion.div
+          key={activeCategory}
+          initial={reduceMotion ? false : 'hidden'}
+          animate="show"
+          variants={gridVariants}
+          className="mt-7 columns-1 gap-5 sm:columns-2 lg:columns-3"
+        >
+          {filtered.map((photo, index) => (
+            <motion.div
+              key={photo.id}
+              variants={reduceMotion ? undefined : photoVariants}
+              className="mb-5 break-inside-avoid"
+            >
+              <PhotoCard
+                photo={photo}
+                onClick={() => setLightboxIndex(index)}
+              />
+            </motion.div>
+          ))}
+        </motion.div>
+
+        <p className="mt-12 border-t border-dashed border-border pt-5 text-center font-mono text-[10.5px] text-muted">
+          Photography by Bagus Wicaksana · Edited in Adobe Lightroom
+        </p>
+      </main>
+
+      <AnimatePresence>
+        {lightboxIndex !== null && (
+          <Lightbox
+            photos={filtered}
+            currentIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onPrev={() =>
+              setLightboxIndex((index) =>
+                index === null ? index : Math.max(0, index - 1)
+              )
+            }
+            onNext={() =>
+              setLightboxIndex((index) =>
+                index === null
+                  ? index
+                  : Math.min(filtered.length - 1, index + 1)
+              )
+            }
+          />
         )}
-
-        <Animate className="mt-12 pb-8 text-center">
-          <p className="text-muted/40 text-xs font-mono">
-            Shot on various cameras · All photos by me
-          </p>
-        </Animate>
-      </div>
-
-      {lightboxIndex !== null && (
-        <Lightbox
-          photos={filtered.map(toPhoto)}
-          currentIndex={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
-          onPrev={() => setLightboxIndex((i) => Math.max(0, (i ?? 0) - 1))}
-          onNext={() =>
-            setLightboxIndex((i) =>
-              Math.min(filtered.length - 1, (i ?? 0) + 1)
-            )
-          }
-        />
-      )}
+      </AnimatePresence>
     </div>
   );
 }

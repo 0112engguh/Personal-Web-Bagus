@@ -1,73 +1,42 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { HomePage } from '@/pages/HomePage';
 import { GalleryPage } from '@/pages/GalleryPage';
-import { AdminLoginPage } from '@/pages/admin/AdminLoginPage';
-import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
-import { useAuth } from '@/hooks/useAuth';
-import { Navigate } from 'react-router-dom';
+import { ProjectsPage } from '@/pages/ProjectsPage';
 
-function AnimatedRoutes() {
+const pageTitles: Record<string, string> = {
+  '/photography': 'Photography — Bagus Wicaksana',
+  '/projects': 'Projects — Bagus Wicaksana',
+};
+
+export default function App() {
   const location = useLocation();
-  const [displayLocation, setDisplayLocation] = useState(location);
-  const [exiting, setExiting] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (location.pathname !== displayLocation.pathname) {
-      setExiting(true);
-      const t = setTimeout(() => {
-        setDisplayLocation(location);
-        setExiting(false);
-      }, 250);
-      return () => clearTimeout(t);
-    }
-  }, [location, displayLocation]);
+    document.title =
+      pageTitles[location.pathname] ??
+      'Bagus Wicaksana — Frontend Developer & Photographer';
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   return (
-    <div
-      style={{
-        opacity: exiting ? 0 : 1,
-        transform: exiting ? 'translateY(10px)' : 'translateY(0)',
-        transition: exiting
-          ? 'opacity 220ms ease-in, transform 220ms ease-in'
-          : 'opacity 350ms ease-out, transform 350ms ease-out',
-      }}
-    >
-      <Routes location={displayLocation}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/photography" element={<GalleryPage />} />
-        
-        {/* Admin Routes */}
-        <Route path="/admin/login" element={<AdminLoginPage />} />
-        <Route 
-          path="/admin/*" 
-          element={<ProtectedRoute><AdminDashboardPage /></ProtectedRoute>} 
-        />
-      </Routes>
-    </div>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location.pathname}
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={reduceMotion ? undefined : { opacity: 0 }}
+        transition={{ duration: 0.22, ease: 'easeOut' }}
+      >
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/photography" element={<GalleryPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
   );
 }
-
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-bg">
-        <div className="w-10 h-10 border-2 border-accent border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <Navigate to="/admin/login" replace />;
-  }
-
-  return <>{children}</>;
-}
-
-function App() {
-  return <AnimatedRoutes />;
-}
-
-export default App;

@@ -1,38 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0c0b" media="(prefers-color-scheme: dark)" />
     <script>
       try {
-        if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.classList.add('light');
-          document.documentElement.setAttribute('data-theme', 'light');
-          document.documentElement.style.colorScheme = 'light';
-        }
+        var storedTheme = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = storedTheme ? storedTheme === 'dark' : prefersDark;
+        var root = document.documentElement;
+        root.classList.toggle('dark', isDark);
+        root.classList.toggle('light', !isDark);
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        root.style.colorScheme = isDark ? 'dark' : 'light';
       } catch (e) {}
     </script>
-    <meta name="description" content="Bagus Wicaksana — Informatics student and web developer building clean, functional interfaces. Also a photography enthusiast." />
-    <title>Bagus Wicaksana — Portfolio</title>
+
+    <title>Bagus Wicaksana — Frontend Developer & Photographer</title>
+    <meta
+      name="description"
+      content="Bagus Wicaksana is a frontend developer and photographer based in Depok, Indonesia. Informatics student building clean, functional web interfaces."
+    />
+    <meta name="author" content="Bagus Wicaksana" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Bagus Wicaksana — Portfolio" />
-    <meta property="og:description" content="Informatics student and web developer building clean, functional interfaces. Also a photography enthusiast." />
-    <meta property="og:image" content="/ProfileUnformal.jpeg" />
+    <meta property="og:site_name" content="Bagus Wicaksana" />
+    <meta property="og:title" content="Bagus Wicaksana — Frontend Developer & Photographer" />
+    <meta
+      property="og:description"
+      content="Frontend developer and photographer based in Depok, Indonesia. Clean interfaces, thoughtful details, and a good eye for frames."
+    />
+    <meta property="og:image" content="./projects/job-tracker.png" />
+    <meta property="og:image:alt" content="Preview of the Job Application Tracker interface" />
+    <meta property="og:locale" content="en_US" />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Bagus Wicaksana — Portfolio" />
-    <meta name="twitter:description" content="Informatics student and web developer building clean, functional interfaces. Also a photography enthusiast." />
-    <meta name="twitter:image" content="/ProfileUnformal.jpeg" />
+    <meta name="twitter:title" content="Bagus Wicaksana — Frontend Developer & Photographer" />
+    <meta
+      name="twitter:description"
+      content="Frontend developer and photographer based in Depok, Indonesia. Clean interfaces, thoughtful details, and a good eye for frames."
+    />
+    <meta name="twitter:image" content="./projects/job-tracker.png" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Bagus Wicaksana",
-        "jobTitle": "Junior Web Developer",
-        "description": "Informatics student and web developer, also a photography enthusiast.",
+        "jobTitle": "Frontend Developer",
+        "description": "Informatics student and frontend developer, also a photography enthusiast.",
         "email": "baguswicaksana217@gmail.com",
         "address": { "@type": "PostalAddress", "addressLocality": "Depok", "addressCountry": "ID" },
         "sameAs": [
@@ -43,16 +63,20 @@
       }
     </script>
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: 'Roboto Mono', ui-monospace, monospace; padding: 2rem">
+        This portfolio needs JavaScript enabled to display.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

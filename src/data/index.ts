@@ -1,126 +1,172 @@
-import type { Project, Experience, Skill, SocialLink, Certification } from '@/types';
+import type {
+  Certification,
+  Experience,
+  Project,
+  SkillGroup,
+  SocialLink,
+} from '@/types';
 
 export const personalInfo = {
   name: 'Bagus Wicaksana',
-  location: 'Depok, Jawa Barat, Indonesia',
-  title: 'Junior Web Developer',
+  location: 'Depok, Indonesia',
+  title: 'Frontend Developer & Photographer',
   subtitle: 'Informatics Student & Photography Enthusiast',
   bio: [
     'Informatics student building clean and functional web experiences. Passionate about turning ideas into well-crafted interfaces — from design systems to interactive UIs.',
     'Outside of code, I shoot with my camera — mostly street, architecture, and candid moments. Photography taught me how to frame things, and I bring that same eye to the web.',
   ],
   email: 'baguswicaksana217@gmail.com',
-  cvUrl: '/CV_Bagus_Wicaksana.pdf',
+  cvUrl: 'CV_Bagus_Wicaksana.pdf',
+  avatarUrl: 'images/avatar.jpg',
+  bannerUrl: 'images/banner-porto.jpeg',
   availableForWork: true,
 };
 
 export const projects: Project[] = [
   {
-    id: '1',
-    title: 'Pengaduan Masyarakat',
-    category: 'Web App',
-    description: 'A public complaint reporting system that enables citizens to submit, monitor, and manage complaints online.',
-    tags: ['React', 'Laravel', 'MySql', 'Tailwind'],
-    imageUrl: '/pengaduan-porto.PNG',
-    year: '2026',
-    liveUrl: '#',
-    githubUrl: 'https://github.com/0112engguh/New-PENMAS.git',
+    id: 'pengaduan',
+    title: 'Web Pengaduan Masyarakat',
+    category: 'Website',
+    description:
+      'A public complaint reporting system that enables citizens to submit, monitor, and manage complaints online.',
+    tags: ['React', 'Laravel', 'MySQL', 'Tailwind CSS'],
+    imageUrl: 'projects/pengaduan.png',
+    year: '2025',
+    githubUrl: 'https://github.com/0112engguh/New-PENMAS',
   },
   {
-    id: '2',
+    id: 'job-tracker',
     title: 'Job Application Tracker',
-    category: 'Web App',
-    description: 'A web application that helps users track and manage their job applications in one place.',
-    tags: ['Next.js', 'React', 'MongoDB', 'Tailwind'],
+    category: 'Website',
+    description:
+      'A web application that helps users track and manage their job applications in one place.',
+    tags: ['Next.js', 'React', 'MongoDB', 'Tailwind CSS'],
+    imageUrl: 'projects/job-tracker.png',
     year: '2026',
-    imageUrl: '/job-app-dash.png',
-    liveUrl: '#',
-    githubUrl: 'https://github.com/0112engguh/Job-Application-Tracker.git',
+    githubUrl: 'https://github.com/0112engguh/Job-Application-Tracker',
+  },
+  {
+    id: 'pengadaan',
+    title: 'Manajemen Pengadaan Barang',
+    category: 'Website',
+    description:
+      'A goods procurement management application built with Laravel and Vue.',
+    tags: ['Laravel', 'Vue.js', 'MySQL', 'Tailwind CSS'],
+    imageUrl: 'projects/manajemen-pengadaan.png',
+    year: '2026',
   },
 ];
 
-export const experiences: Experience[] = [
+export const workExperience: Experience[] = [
   {
-    id: 'exp-1',
+    id: 'imp-studio',
     company: 'IMP Studio',
-    role: 'Web Dev Intern',
-    period: 'August 2022 – Feb 23',
-    location: 'Jakarta, ID',
+    monogram: 'IM',
+    role: 'Junior Web Developer Intern',
+    period: 'Aug 2022 — Feb 2023',
+    location: 'Jakarta, Indonesia',
     type: 'work',
-    description: 'Membangun dan memaintain web app menggunakan Laravel',
+    description:
+      'During a six-month internship at IMP Studio, I contributed to several web development projects using Laravel, focusing on building user interfaces, implementing features, and fixing application bugs.',
+    highlights: [
+      'Developed the front end of SIMBA GTK Madrasah, a platform for teacher affirmation and facilitation.',
+      'Implemented features for the Kehati Foundation web application.',
+      'Developed new features and resolved bugs in the SIMORA web application.',
+    ],
+    technologies: ['Laravel', 'Bootstrap', 'Tailwind CSS', 'React', 'Figma'],
   },
 ];
 
 export const education: Experience[] = [
   {
-    id: 'edu-1',
+    id: 'unindra',
     company: 'Universitas Indraprasta PGRI',
-    role: 'Teknik Informatika',
-    period: '2023 – Present',
-    location: 'Jakarta, ID',
+    monogram: 'UI',
+    role: 'Informatics Engineering',
+    period: '2023 — Present',
+    location: 'Jakarta, Indonesia',
     type: 'education',
-    description: '',
+    description:
+      'Currently pursuing a degree in Informatics Engineering, focusing on software development, web technologies, and information systems.',
   },
   {
-    id: 'edu-2',
+    id: 'smk-taruna-bhakti',
     company: 'SMK Taruna Bhakti',
-    role: 'Rekayasa Perangkat Lunak',
-    period: '2020 – 2023',
-    location: 'Depok, ID',
+    monogram: 'TB',
+    role: 'Software Engineering',
+    period: '2020 — 2023',
+    location: 'Depok, Indonesia',
     type: 'education',
-    description: '',
+    description:
+      'Studied software development fundamentals, including HTML, CSS, JavaScript, PHP, Laravel, and Vue.js. Gained practical experience in web development, UI design, and database management.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'Laravel', 'Vue.js'],
   },
 ];
 
 export const certifications: Certification[] = [
   {
-    id: 'cert-1',
-    title: 'Databases - MySql',
+    id: 'certiport-databases',
+    title: 'Databases — MySQL',
     issuer: 'Certiport',
     date: 'May 2023',
-    url: '/Certified-Databases-Bagus.pdf',
+    url: 'Certified-Databases-Bagus.pdf',
   },
 ];
 
-export const skills: Skill[] = [
-  { id: 's1', name: 'React', category: 'Language' },
-  { id: 's2', name: 'Laravel', category: 'Language' },
-  { id: 's3', name: 'PHP', category: 'Language' },
-  { id: 's4', name: 'Tailwind CSS', category: 'Language' },
-  { id: 's5', name: 'JavaScript', category: 'Language' },
-  { id: 's6', name: 'HTML & CSS', category: 'Language' },
-  { id: 's12', name: 'Bootstrap', category: 'Language' },
-
-  { id: 's7', name: 'Git & GitHub', category: 'Tools' },
-  { id: 's8', name: 'VS Code', category: 'Tools' },
-  { id: 's9', name: 'Figma', category: 'Tools' },
-  { id: 's10', name: 'Claude AI', category: 'Tools' },
-  { id: 's11', name: 'MySql', category: 'Tools' },
+export const skillGroups: SkillGroup[] = [
+  {
+    title: 'Frontend',
+    items: [
+      { name: 'React', icon: 'react' },
+      { name: 'Next.js', icon: 'nextjs' },
+      { name: 'Vue.js', icon: 'vue' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'HTML5', icon: 'html5' },
+      { name: 'CSS3', icon: 'css3' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'Bootstrap', icon: 'bootstrap' },
+    ],
+  },
+  {
+    title: 'Backend & Data',
+    items: [
+      { name: 'Laravel', icon: 'laravel' },
+      { name: 'PHP', icon: 'php' },
+      { name: 'MySQL', icon: 'mysql' },
+    ],
+  },
+  {
+    title: 'Tools & Workflow',
+    items: [
+      { name: 'Git & GitHub', icon: 'git' },
+      { name: 'VS Code', icon: 'vscode' },
+      { name: 'Figma', icon: 'figma' },
+      { name: 'Claude', icon: 'claude' },
+      { name: 'OpenCode', icon: 'opencode' },
+    ],
+  },
 ];
 
 export const socialLinks: SocialLink[] = [
   {
-    id: 'social-1',
+    id: 'github',
     label: 'GitHub',
-    handle: '/0112engguh',           
+    handle: '@0112engguh',
     url: 'https://github.com/0112engguh',
+    icon: 'github',
   },
   {
-    id: 'social-2',
+    id: 'linkedin',
     label: 'LinkedIn',
-    handle: '/in/bagus-wicaksana',          
+    handle: '/in/bagus-wicaksana',
     url: 'https://www.linkedin.com/in/bagus-wicaksana/',
+    icon: 'linkedin',
   },
   {
-    id: 'social-3',
+    id: 'instagram',
     label: 'Instagram',
-    handle: '@engguuh',           
+    handle: '@engguuh',
     url: 'https://www.instagram.com/engguuh/',
-  },
-  {
-    id: 'social-4',
-    label: 'E-mail',
-    handle: 'baguswicaksana217@gmail.com',
-    url: 'mailto:baguswicaksana217@gmail.com',
+    icon: 'instagram',
   },
 ];

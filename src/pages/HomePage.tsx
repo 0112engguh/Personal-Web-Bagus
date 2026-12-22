@@ -1,30 +1,18 @@
-import { Layout } from '@/components/Layout';
-import { Header } from '@/components/Header';
-import { GitHubActivity } from '@/components/GitHubActivity';
-import { Overview } from '@/components/Overview';
-import { Projects } from '@/components/Projects';
-import { Experience } from '@/components/Experience';
-// import { Certifications } from '@/components/Certifications';
-import { Skills } from '@/components/Skills';
-import { PhotographyPreview } from '@/components/photography/PhotographyPreview';
-import { Footer } from '@/components/Footer';
+import { Layout } from '@/components/layout/Layout';
+import { Hero } from '@/components/sections/Hero';
+import { Skills } from '@/components/sections/Skills';
+import { Work } from '@/components/sections/Work';
+import { PhotographyPreview } from '@/components/sections/PhotographyPreview';
+import { GitHubActivity } from '@/components/sections/GitHubActivity';
 
 export function HomePage() {
   return (
     <Layout>
-      <div className="space-y-16">
-        <section id="home"><Header /></section>
-        <GitHubActivity />
-        <section id="about"><Overview /></section>
-        <section id="work" className="space-y-12">
-          <Projects />
-          <Experience />
-          <Skills />
-        </section>
-        <section id="photos"><PhotographyPreview /></section>
-        {/* <Certifications /> */}
-        <div id="contact"><Footer /></div>
-      </div>
+      <Hero />
+      <Skills />
+      <Work />
+      <PhotographyPreview />
+      <GitHubActivity />
     </Layout>
   );
 }

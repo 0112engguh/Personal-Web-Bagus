@@ -1,73 +1,120 @@
-export interface Photo {
-  id: string;
-  src: string;
-  thumb: string;
-  alt: string;
-  category: 'street' | 'architecture' | 'portrait' | 'nature' | 'abstract';
-  location?: string;
-  year: string;
-  featured?: boolean;
-}
-
+import type { Photo } from '@/types';
 
 export const photos: Photo[] = [
   {
-    id: 'p1',
-    src: '/photos/DSCF2425.JPG',
-    thumb: '/photos/DSCF2425.JPG',
-    alt: 'Persimpangan dekat stasiun Sudirman',
+    id: 'street-city',
+    src: 'photos/street-city.jpg',
+    thumb: 'photos/street-city-thumb.jpg',
+    alt: 'Black and white view of a Jakarta intersection near Sudirman Station',
     category: 'street',
     location: 'Jakarta',
     year: '2025',
     featured: true,
+    width: 1600,
+    height: 1067,
   },
   {
-    id: 'p2',
-    src: '/photos/flare.jpeg',
-    thumb: '/photos/flare.jpeg',
-    alt: 'A boy celebrating a moment of victory',
+    id: 'portrait-jersey',
+    src: 'photos/portrait-jersey.jpg',
+    thumb: 'photos/portrait-jersey-thumb.jpg',
+    alt: 'Close-up portrait of a couple in matching jersey jackets and sunglasses',
+    category: 'portrait',
+    year: '2024',
+    featured: true,
+    width: 1067,
+    height: 1600,
+  },
+  {
+    id: 'street-fire',
+    src: 'photos/street-fire.jpg',
+    thumb: 'photos/street-fire-thumb.jpg',
+    alt: 'Crowd gathered around a large fire at night',
     category: 'street',
     location: 'Depok',
     year: '2024',
     featured: true,
+    width: 795,
+    height: 1280,
   },
   {
-    id: 'p3',
-    src: '/photos/arsip.jpeg',
-    thumb: '/photos/arsip.jpeg',
-    alt: 'Prewedding - Formal Theme',
+    id: 'portrait-jersey-stairs',
+    src: 'photos/portrait-jersey-stairs.jpg',
+    thumb: 'photos/portrait-jersey-stairs-thumb.jpg',
+    alt: 'Couple in jersey jackets standing on an outdoor staircase',
     category: 'portrait',
-    location: 'Bogor',
     year: '2024',
+    width: 1067,
+    height: 1600,
   },
   {
-    id: 'p4',
-    src: '/photos/042A1271.jpg',
-    thumb: '/photos/042A1271.jpg',
-    alt: 'Prewedding - Blue Strip Theme',
+    id: 'portrait-duo',
+    src: 'photos/portrait-duo.jpg',
+    thumb: 'photos/portrait-duo-thumb.jpg',
+    alt: 'Two people in jersey jackets and sunglasses, photographed close together',
     category: 'portrait',
-    location: 'Bogor',
     year: '2024',
+    width: 1067,
+    height: 1600,
   },
   {
-    id: 'p5',
-    src: '/photos/kak-ines.jpg',
-    thumb: 'photos/kak-ines.jpg',
-    alt: 'Prewedding - Jersey Theme',
+    id: 'portrait-stall',
+    src: 'photos/portrait-stall.jpg',
+    thumb: 'photos/portrait-stall-thumb.jpg',
+    alt: 'Couple in blue striped shirts at a street food stall',
     category: 'portrait',
-    location: 'Bogor',
+    year: '2024',
+    width: 1600,
+    height: 1067,
+  },
+  {
+    id: 'portrait-prewedding-garden',
+    src: 'photos/portrait-prewedding-garden.jpg',
+    thumb: 'photos/portrait-prewedding-garden-thumb.jpg',
+    alt: 'Woman in a blue striped shirt pointing at the camera in a garden',
+    category: 'portrait',
+    year: '2024',
+    width: 1067,
+    height: 1600,
+  },
+  {
+    id: 'portrait-prewedding-walk',
+    src: 'photos/portrait-prewedding-walk.jpg',
+    thumb: 'photos/portrait-prewedding-walk-thumb.jpg',
+    alt: 'Couple in blue striped outfits walking hand in hand along a garden path',
+    category: 'portrait',
     year: '2024',
     featured: true,
+    width: 1067,
+    height: 1600,
+  },
+  {
+    id: 'portrait-prewedding-outdoor',
+    src: 'photos/portrait-prewedding-outdoor.jpg',
+    thumb: 'photos/portrait-prewedding-outdoor-thumb.jpg',
+    alt: 'Couple in blue striped outfits waving under the trees',
+    category: 'portrait',
+    location: 'Bogor',
+    year: '2024',
+    width: 1067,
+    height: 1600,
+  },
+  {
+    id: 'portrait-prewedding-field',
+    src: 'photos/portrait-prewedding-field.jpg',
+    thumb: 'photos/portrait-prewedding-field-thumb.jpg',
+    alt: 'Couple in formal pre-wedding attire standing in an open field',
+    category: 'portrait',
+    location: 'Bogor',
+    year: '2024',
+    width: 1280,
+    height: 853,
   },
 ];
 
-export const featuredPhotos = photos.filter((p) => p.featured);
+export const featuredPhotos = photos.filter((photo) => photo.featured);
 
 export const photoCategories = [
   { id: 'all', label: 'All' },
-  { id: 'street', label: 'Street' },
-  { id: 'architecture', label: 'Architecture' },
-  { id: 'nature', label: 'Nature' },
   { id: 'portrait', label: 'Portrait' },
-  { id: 'abstract', label: 'Abstract' },
+  { id: 'street', label: 'Street' },
 ] as const;
