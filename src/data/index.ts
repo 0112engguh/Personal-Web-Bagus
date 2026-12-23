@@ -99,7 +99,7 @@ export const education: Experience[] = [
     type: 'education',
     description:
       'Studied software development fundamentals, including HTML, CSS, JavaScript, PHP, Laravel, and Vue.js. Gained practical experience in web development, UI design, and database management.',
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'Laravel', 'Vue.js'],
+    technologies: ['PHP', 'Laravel', 'Vue.js'],
   },
 ];
 
@@ -120,9 +120,6 @@ export const skillGroups: SkillGroup[] = [
       { name: 'React', icon: 'react' },
       { name: 'Next.js', icon: 'nextjs' },
       { name: 'Vue.js', icon: 'vue' },
-      { name: 'JavaScript', icon: 'javascript' },
-      { name: 'HTML5', icon: 'html5' },
-      { name: 'CSS3', icon: 'css3' },
       { name: 'Tailwind CSS', icon: 'tailwind' },
       { name: 'Bootstrap', icon: 'bootstrap' },
     ],

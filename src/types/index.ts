@@ -62,6 +62,15 @@ export interface Photo {
   height: number;
 }
 
+export interface Album {
+  slug: string;
+  title: string;
+  description: string;
+  year: string;
+  location?: string;
+  photos: Photo[];
+}
+
 export interface GitHubDay {
   date: string;
   count: number;

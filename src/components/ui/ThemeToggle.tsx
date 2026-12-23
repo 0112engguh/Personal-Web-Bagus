@@ -10,14 +10,19 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={label}
-      title={label}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface2 hover:text-accent"
+      className="group relative grid size-11 place-items-center rounded-full text-muted transition-[background-color,color,box-shadow] duration-200 ease-out hover:bg-surface/60 hover:text-accent"
     >
       {dark ? (
-        <Sun className="h-4 w-4" aria-hidden="true" />
+        <Sun className="size-5" aria-hidden="true" />
       ) : (
-        <Moon className="h-4 w-4" aria-hidden="true" />
+        <Moon className="size-5" aria-hidden="true" />
       )}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-[calc(100%+10px)] z-50 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md border border-border bg-surface/95 px-2 py-1 font-mono text-[10.5px] font-medium text-subtle opacity-0 shadow-card backdrop-blur-sm transition-[opacity,transform] duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+      >
+        {dark ? 'Light' : 'Dark'}
+      </span>
     </button>
   );
 }

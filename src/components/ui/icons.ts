@@ -44,22 +44,22 @@ export const skillIcons: Record<string, IconComponent> = {
 };
 
 export const skillColors: Record<string, string> = {
-  react: 'text-[#61DAFB]',
-  nextjs: 'text-black dark:text-white',
-  vue: 'text-[#4FC08D]',
-  javascript: 'text-[#F7DF1E]',
-  html5: 'text-[#E34F26]',
-  css3: 'text-[#663399]',
-  tailwind: 'text-[#06B6D4]',
-  bootstrap: 'text-[#7952B3]',
-  laravel: 'text-[#FF2D20]',
-  php: 'text-[#777BB4]',
-  mysql: 'text-[#4479A1]',
-  git: 'text-[#F03C2E]',
-  vscode: 'text-[#007ACC]',
-  figma: 'text-[#F24E1E]',
-  claude: 'text-[#D97757]',
-  opencode: 'text-black dark:text-white',
+  react: '#61DAFB',
+  nextjs: 'rgb(var(--color-accent))',
+  vue: '#4FC08D',
+  javascript: '#F7DF1E',
+  html5: '#E34F26',
+  css3: '#663399',
+  tailwind: '#06B6D4',
+  bootstrap: '#7952B3',
+  laravel: '#FF2D20',
+  php: '#777BB4',
+  mysql: '#4479A1',
+  git: '#F03C2E',
+  vscode: '#007ACC',
+  figma: '#F24E1E',
+  claude: '#D97757',
+  opencode: 'rgb(var(--color-accent))',
 };
 
 export const socialIcons: Record<string, IconComponent> = {

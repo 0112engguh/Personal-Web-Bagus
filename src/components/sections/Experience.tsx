@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { ChevronUp } from 'lucide-react';
 import { education, skillGroups, workExperience } from '@/data';
 import type { Experience as ExperienceEntry } from '@/types';
@@ -105,15 +105,17 @@ function Entry({ entry }: { entry: ExperienceEntry }) {
                         <li
                           key={name}
                           title={name}
-                          className="flex size-9 items-center justify-center rounded-lg border border-border bg-surface shadow-card"
+                          className="group flex size-9 items-center justify-center rounded-lg border border-border bg-surface shadow-card"
                         >
                           {Icon ? (
                             <span
                               aria-hidden="true"
-                              className={cn(
-                                'flex size-[18px] items-center justify-center',
-                                skill ? skillColors[skill.icon] : undefined
-                              )}
+                              style={
+                                skill
+                                  ? ({ '--skill-color': skillColors[skill.icon] } as CSSProperties)
+                                  : undefined
+                              }
+                              className="flex size-[18px] items-center justify-center text-muted transition-colors duration-300 group-hover:text-[var(--skill-color)]"
                             >
                               <Icon size={18} />
                             </span>
