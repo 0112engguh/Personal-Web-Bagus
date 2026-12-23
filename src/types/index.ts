@@ -83,3 +83,12 @@ export interface GitHubActivity {
   total: number;
   days: GitHubDay[];
 }
+
+export interface Track {
+  id: string;
+  title: string;
+  artist: string;
+  audioUrl: string;
+  coverUrl?: string;
+  duration: number;
+}

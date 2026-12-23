@@ -13,6 +13,7 @@
   --color-subtle: 56 52 46;
   --color-accent: 27 25 23;
   --color-highlight: 146 64 14;
+  --color-arsenal: 208 0 0;
   --color-scrollbar: 201 193 179;
 }
 
@@ -28,6 +29,7 @@ html[data-theme='dark'] {
   --color-subtle: 214 208 196;
   --color-accent: 242 238 230;
   --color-highlight: 245 185 99;
+  --color-arsenal: 239 59 59;
   --color-scrollbar: 52 48 42;
 }
 

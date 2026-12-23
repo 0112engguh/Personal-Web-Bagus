@@ -17,6 +17,7 @@ export default {
         subtle: 'rgb(var(--color-subtle) / <alpha-value>)',
         accent: 'rgb(var(--color-accent) / <alpha-value>)',
         highlight: 'rgb(var(--color-highlight) / <alpha-value>)',
+        arsenal: 'rgb(var(--color-arsenal) / <alpha-value>)',
       },
       boxShadow: {
         card: '0 1px 2px rgb(20 18 12 / 0.04), 0 16px 36px -26px rgb(20 18 12 / 0.22)',
